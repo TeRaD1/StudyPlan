@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#151A22" />
+    <meta name="description" content="Розклад занять коледжу ЛПФК." />
+    <title>Розклад занять · ЛПФК</title>
+    <link rel="icon" type="image/png" href="./assets/logo.png" />
+    <link rel="stylesheet" href="./vendor/google-fonts/fonts.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore-compat.js"></script>
+    <script defer src="./js/loading-screen.js"></script>
+    <script defer src="./js/firebase-config.js"></script>
+    <script defer src="./data/schedule.js"></script>
+    <script defer src="./js/app.js"></script>
+  </head>
+  <body>
+    <div class="loading-screen" id="loadingScreen" role="status" aria-live="polite" aria-label="Завантаження розкладу">
+      <div class="loading-mark" aria-hidden="true">
+        <svg class="loading-gear" viewBox="0 0 24 24" focusable="false">
+          <path d="M19.14 12.94c.04-.31.06-.62.06-.94s-.02-.63-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.61-.22l-2.39.96a7.2 7.2 0 0 0-1.62-.92l-.36-2.56a.5.5 0 0 0-.49-.41h-3.84a.5.5 0 0 0-.49.41l-.36 2.56c-.59.23-1.13.55-1.62.92l-2.39-.96a.5.5 0 0 0-.61.22L2.66 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.31-.08.63-.08.94s.02.63.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32a.5.5 0 0 0 .61.22l2.39-.96c.49.38 1.03.69 1.62.92l.36 2.56a.5.5 0 0 0 .49.41h3.84a.5.5 0 0 0 .49-.41l.36-2.56c.59-.23 1.13-.55 1.62-.92l2.39.96a.5.5 0 0 0 .61-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z" />
+        </svg>
+        <img class="loading-logo" src="./assets/logo.png" alt="" width="224" height="224" />
+      </div>
+    </div>
+    <div class="app-shell">
+      <header class="app-header">
+        <img class="college-logo" src="./assets/logo.png" alt="Логотип ЛПФК" width="44" height="44" />
+        <h1>Розклад занять</h1>
+      </header>
+
+      <main>
+        <section class="filters" aria-label="Фільтри розкладу">
+          <button class="filter-button" id="groupPicker" type="button" aria-haspopup="dialog" aria-controls="pickerSheet">
+            <span class="filter-label">Група</span><span class="filter-value" id="groupValue"></span>
+          </button>
+          <button class="filter-button" id="teacherPicker" type="button" aria-haspopup="dialog" aria-controls="pickerSheet">
+            <span class="filter-label">Викладач</span><span class="filter-value" id="teacherValue"></span>
+          </button>
+        </section>
+
+        <nav class="week-nav" id="weekNav" role="tablist" aria-label="Дні тижня"></nav>
+
+        <section class="schedule" aria-label="Заняття на обраний день">
+          <div id="scheduleContent" aria-live="polite"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer" id="updateStatus">Оновлено сьогодні о 07:45</footer>
+    </div>
+
+    <dialog class="picker-sheet" id="pickerSheet" aria-labelledby="pickerTitle">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="sheet-heading"><h2 id="pickerTitle"></h2><button id="closePicker" class="close-button" type="button" aria-label="Закрити">×</button></div>
+      <label class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg><input id="pickerSearch" type="search" autocomplete="off" /></label>
+      <div class="picker-options" id="pickerOptions" role="listbox"></div>
+    </dialog>
+  </body>
+</html>
